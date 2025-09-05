@@ -1,0 +1,96 @@
+{
+  "NodeTypes": {
+    "gene": {
+      "id": "String",
+      "id_version": "Integer",
+      "name": "String",
+      "HGNC_id": "String",
+      "HGNC_symbol": "String",
+      "description": "String",
+      "chr": "String",
+      "start_loc": "Integer",
+      "end_loc": "Integer",
+      "strand": "String",
+      "GC_percentage": "Float",
+      "type": "String",
+      "link": "String",
+      "gencode_annotation": "String",
+      "synonym": "String",
+      "data_version": "String",
+      "data_source": "String"
+    },
+    "coding_elements": {
+      "id": "String",
+      "id_version": "Integer",
+      "name": "String",
+      "HGNC_id": "String",
+      "HGNC_symbol": "String",
+      "description": "String",
+      "chr": "String",
+      "start_loc": "Integer",
+      "end_loc": "Integer",
+      "strand": "String",
+      "GC_percentage": "Float",
+      "type": "String",
+      "link": "String",
+      "gencode_annotation": "String",
+      "synonym": "String",
+      "data_version": "String",
+      "data_source": "String"
+    },
+    "disease": {
+      "id": "String",
+      "name": "String",
+      "description": "String",
+      "synonym": "String",
+      "data_source": "String"
+    },
+    "drug": {
+      "id": "String",
+      "name": "String",
+      "description": "String",
+      "synonym": "String",
+      "data_source": "String"
+    },
+    "pathway": {
+      "id": "String",
+      "name": "String",
+      "description": "String",
+      "synonym": "String",
+      "data_source": "String"
+    },
+    "protein": {
+      "id": "String",
+      "name": "String",
+      "description": "String",
+      "synonym": "String",
+      "data_source": "String"
+    }
+  },
+  "RelationshipTypes": {
+    "ASSOCIATED_WITH": {
+      "source": "gene",
+      "target": "disease"
+    },
+    "TREATS": {
+      "source": "drug",
+      "target": "disease"
+    },
+    "ENCODES": {
+      "source": "gene",
+      "target": "protein"
+    },
+    "PARTICIPATES_IN": {
+      "source": "gene",
+      "target": "pathway"
+    },
+    "INTERACTS_WITH": {
+      "source": "protein",
+      "target": "protein"
+    },
+    "REGULATES": {
+      "source": "gene",
+      "target": "gene"
+    }
+  }
+}
