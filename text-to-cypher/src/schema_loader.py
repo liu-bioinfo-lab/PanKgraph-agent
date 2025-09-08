@@ -64,13 +64,18 @@ def get_simplified_schema() -> Dict[str, Any]:
         }
         preferred_lookup = {
             "gene": "name",
-            "disease": "name",
+            "ontology": ["name", "id"],
             "cell_type": "name"
         }
+        Notes = {
+            "ontology": "Disease and phenotype terms are represented as ontology nodes, identified by MONDO IDs (ontology.id) or names (ontology.name)."
+        }
+    
         _cached_simple = {
             "NodeLabels": list(nodes.keys()),
             "NodeProperties": nodes,
             "Relationships": relationships,
-            "PreferredLookup": preferred_lookup
+            "PreferredLookup": preferred_lookup,
+            "Notes": Notes
         }
     return _cached_simple

@@ -36,6 +36,12 @@
       "link": "String",
       "data_version": "String",
       "data_source": "String"
+    },
+    "ontology": {
+      "id": "String",
+      "name": "String",
+      "definition": "String",
+      "synonyms": "String"
     }
   },
   "RelationshipTypes": {
@@ -71,7 +77,7 @@
     },
     "effector_gene": {
       "source": "gene",
-      "target": "disease",
+      "target": "ontology",
       "properties": {
         "ResearchMethod": "String",
         "CodingVariantEvidence": "String",
