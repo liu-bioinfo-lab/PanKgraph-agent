@@ -121,7 +121,7 @@ def _pankbase_api_query(input: str, q: Queue) -> None:
         
         cleaned_cypher = clean_cypher_for_json(cypher_result)
 
-        # print(f"DEBUG: Sending Cypher query: {cleaned_cypher}")
+        print(f"DEBUG: Sending Cypher query: {cleaned_cypher}")
         
         response = requests.post(
             'HTTPS://vcr7lwcrnh.execute-api.us-east-1.amazonaws.com/development/api',
@@ -132,7 +132,7 @@ def _pankbase_api_query(input: str, q: Queue) -> None:
         
         # print(f"DEBUG: Response status code: {response.status_code}")
         # print(f"DEBUG: Response headers: {response.headers}")
-        # print(f"DEBUG: Response text: {response.text}")
+        print(f"DEBUG: Response text: {response.text}")
         
         response.raise_for_status()
         
