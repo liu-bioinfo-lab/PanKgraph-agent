@@ -2,12 +2,14 @@
 """
 schema_loader.py
 Fast, memoised accessor for the Neo4j schema JSON and optional hints.
+Also provides a simplified, distilled view of the schema for LLM prompting.
 
 Usage
 -----
-from schema_loader import get_schema, get_schema_hints
-schema = get_schema()       # dict, loaded once per process
-hints = get_schema_hints()  # dict or None, loaded once per process
+from schema_loader import get_schema, get_schema_hints, get_simplified_schema
+schema = get_schema()                # full dict, loaded once per process
+hints = get_schema_hints()           # dict or None, loaded once per process
+simple = get_simplified_schema()     # slim dict (labels, properties, relationships)
 """
 
 from __future__ import annotations
@@ -19,15 +21,18 @@ from dotenv import load_dotenv
 
 load_dotenv()
 _SCHEMA_PATH = Path(os.environ["NEO4J_SCHEMA_PATH"]).expanduser().resolve()
-_HINTS_PATH = Path(os.environ.get("SCHEMA_HINTS_PATH")).expanduser().resolve()
+
+_HINTS_PATH_STR = os.environ.get("SCHEMA_HINTS_PATH")
+_HINTS_PATH = Path(_HINTS_PATH_STR).expanduser().resolve() if _HINTS_PATH_STR else None
 
 # ── internal cache --------------------------------------------------------
 _cached_schema: Dict[str, Any] | None = None
 _cached_hints: Dict[str, Any] | None = None
+_cached_simple: Dict[str, Any] | None = None
 _hints_loaded: bool = False
 
 def get_schema() -> Dict[str, Any]:
-    """Return the Neo4j schema as a JSON dict (cached)."""
+    """Return the full Neo4j schema as a JSON dict (cached)."""
     global _cached_schema
     if _cached_schema is None:
         with _SCHEMA_PATH.open() as f:
@@ -43,3 +48,29 @@ def get_schema_hints() -> Optional[Dict[str, Any]]:
             with _HINTS_PATH.open() as f:
                 _cached_hints = json.load(f)
     return _cached_hints
+
+def get_simplified_schema() -> Dict[str, Any]:
+    """Return a distilled schema with only labels, properties, and relationships."""
+    global _cached_simple
+    if _cached_simple is None:
+        schema = get_schema()
+        nodes = {
+            label: list(props.keys())
+            for label, props in schema.get("NodeTypes", {}).items()
+        }
+        relationships = {
+            rel: {"source": spec["source"], "target": spec["target"]}
+            for rel, spec in schema.get("RelationshipTypes", {}).items()
+        }
+        preferred_lookup = {
+            "gene": "name",
+            "disease": "name",
+            "cell_type": "name"
+        }
+        _cached_simple = {
+            "NodeLabels": list(nodes.keys()),
+            "NodeProperties": nodes,
+            "Relationships": relationships,
+            "PreferredLookup": preferred_lookup
+        }
+    return _cached_simple

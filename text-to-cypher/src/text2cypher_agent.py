@@ -11,7 +11,7 @@ from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain.prompts import ChatPromptTemplate, MessagesPlaceholder
 
 from text2cypher_utils import get_env_variable
-from schema_loader import get_schema, get_schema_hints
+from schema_loader import get_schema, get_schema_hints, get_simplified_schema
 
 
 load_dotenv()
@@ -24,7 +24,7 @@ SYSTEM_RULES = (
     "1. Use *only* the node labels, relationship types and property names that appear in the JSON schema.\n"
     "2. If the user is revising a previous Cypher draft, update that draft; otherwise, generate a fresh query.\n"
     "3. Respond with **Cypher only** – no commentary or explanation.\n"
-    "4. Return nodes and relationships only (omit scalar property values in RETURN).\n"
+    "4. Return the minimal Cypher query that directly satisfies the request. Do not add relationships or extra OPTIONAL MATCHes unless explicitly asked for.\n"
     "5. When the user mentions a label/relationship/property absent from the schema, first map it to the closest existing element (exact synonym, substring, or highest-similarity fuzzy match). Ask for clarification only if multiple matches are equally plausible, offering up to three suggestions.\n"
 )
 
@@ -50,7 +50,7 @@ class Text2CypherAgent:
 
     def __init__(self, provider: str = "openai"):
         self.provider = provider
-        self.schema_json = get_schema()
+        self.schema_json = get_simplified_schema()
         self.schema_str = json.dumps(self.schema_json, indent=2)
         self.hints = get_schema_hints()
         

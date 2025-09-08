@@ -56,7 +56,7 @@ def chat_one_round(messages_history: list[dict], question: str) -> Tuple[list[di
         function_call_num += 1
         if (PRINT_FUNC_CALL):
             print('\033[92m', end='')
-            print('\nCalling fucntions: \n')
+            print('\nCalling Functions: \n')
             print(json.dumps(response, indent=2, ensure_ascii=False))
             print()
             print('\033[0m', end='')
