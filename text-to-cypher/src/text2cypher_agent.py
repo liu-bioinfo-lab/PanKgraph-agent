@@ -34,7 +34,8 @@ def make_llm(provider: str = "openai"):
         return ChatOpenAI(
             base_url=get_env_variable("OPENAI_API_BASE_URL"),
             api_key=get_env_variable("OPENAI_API_KEY"),
-            model=get_env_variable("OPENAI_API_MODEL")
+            model=get_env_variable("OPENAI_API_MODEL"),
+            temperature=get_env_variable("OPENAI_API_TEMP")
         )
     elif provider == "google":
         return ChatGoogleGenerativeAI(
