@@ -110,8 +110,8 @@ def clean_cypher_for_json(cypher: str) -> str:
 def _pankbase_api_query(input: str, q: Queue) -> None:
     try:
         
-        os.environ['NEO4J_SCHEMA_PATH'] = 'text-to-cypher/data/input/neo4j_schema.json'
-        sys.path.append('text-to-cypher/src')
+        os.environ['NEO4J_SCHEMA_PATH'] = 'text_to_cypher/data/input/neo4j_schema.json'
+        sys.path.append('text_to_cypher/src')
         
         from text2cypher_agent import Text2CypherAgent
 

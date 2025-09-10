@@ -1,5 +1,4 @@
 import anthropic
-import config
 import os
 from copy import deepcopy
 from typing import Tuple
@@ -8,6 +7,7 @@ import traceback
 from threading import Lock
 from openai import OpenAI
 import sys
+from text_to_cypher.src.text2cypher_utils import get_env_variable
 
 file_path = os.path.abspath(__file__)
 file_path = os.path.dirname(file_path) + '/'
@@ -16,7 +16,7 @@ prompt = open(file_path + 'prompts/general_prompt.txt').read()
 # json_prompt = open(file_path + 'prompts/json_prompt.txt').read()
 error_prompt = open(file_path + 'prompts/error_prompt.txt').read()
 
-client = OpenAI(api_key=config.OPENAI_API_KEY)
+client = OpenAI(api_key=get_env_variable("OPENAI_API_KEY"))
 
 __all__ = ['chat_and_get_formatted', 'set_log_enable']
 
